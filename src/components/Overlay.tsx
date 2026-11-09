@@ -20,7 +20,7 @@ export function Overlay({panel}:{panel:'about'|'contact'}){
     <ul class="about-credit-list">
      <li><strong>Foul Balls</strong><span>Creator, screenwriter &amp; illustrator · original animated series</span></li>
      <li><strong>The Sleds</strong><span>Lead singer &amp; creative director · rock ’n’ roll band</span></li>
-     <li><strong>Afroman</strong><span>Game designer &amp; developer · restored for the browser in 2026</span></li>
+     <li><strong>AFROMAN</strong><span>Game designer &amp; developer · restored for the browser in 2026</span></li>
      <li><strong>Graphic design</strong><span>Identity, album artwork, and UI/UX design</span></li>
     </ul>
    </section>

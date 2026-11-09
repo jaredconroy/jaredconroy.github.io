@@ -12,7 +12,7 @@ export function GameView(){
  const fullscreen=async()=>{try{await stage.current?.requestFullscreen();}catch{setFullscreenError('Fullscreen is unavailable in this browser. You can still play below.');}};
  return <main id="main" class="afroman-game-page">
   <a class="back-link" href="#/work/afroman">← The Afroman story</a>
-  <div class="afroman-game-heading"><div><span class="eyebrow">The browser edition</span><h1>Afroman</h1></div><div class="afroman-game-actions"><button class="afroman-text-button" aria-pressed={effectiveMuted} onClick={()=>setMuted(value=>!value)}>{effectiveMuted?'Unmute game sound':'Mute game sound'}</button><button class="afroman-text-button" onClick={fullscreen}>Fullscreen ↗</button></div></div>
+  <div class="afroman-game-heading"><div><span class="eyebrow">The browser edition</span><h1>AFROMAN</h1></div><div class="afroman-game-actions"><button class="afroman-text-button" aria-pressed={effectiveMuted} onClick={()=>setMuted(value=>!value)}>{effectiveMuted?'Unmute game sound':'Mute game sound'}</button><button class="afroman-text-button" onClick={fullscreen}>Fullscreen ↗</button></div></div>
   <p class="afroman-game-intro">Press Play, then Enter at the title. Choose a level to begin.</p>
   <div class="afroman-game-stage" ref={stage}><iframe src={afroman.gameUrl} title="Afroman browser game" allow="autoplay; fullscreen" allowFullScreen onLoad={event=>event.currentTarget.contentWindow?.postMessage({type:'afroman-mute',value:effectiveMuted},location.origin)}/><button class="afroman-exit-fullscreen" onClick={()=>void document.exitFullscreen()}>Exit fullscreen ↙</button></div>
   {fullscreenError&&<p role="status">{fullscreenError}</p>}

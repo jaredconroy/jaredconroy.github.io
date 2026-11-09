@@ -7,12 +7,13 @@
  scrollbar-color:color-mix(in srgb,var(--accent) 40%,transparent) transparent;
 }
 .project-scroll-page{width:100%;max-width:none;min-height:0;margin:0;padding:0;color:var(--ink)}
+.sleds-page{height:100%}
 .project-scroll-page>.project-snap-panel{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin:0;padding:clamp(22px,3vh,44px) clamp(20px,4.2vw,64px)}
 .project-scroll-page>.project-snap-intro{justify-content:center;gap:clamp(12px,2vh,22px)}
 .project-role-list{display:flex;align-items:baseline;gap:.8em;width:100%;min-width:0;margin:0 0 12px}
 .project-role-list>.eyebrow{display:inline;flex:0 0 auto;margin:0;color:var(--accent-text,var(--accent));white-space:nowrap}
 .project-role-list ul{display:block;flex:1;min-width:0;width:auto;list-style:none;padding:0;margin:0}
-.project-role-list li{display:inline;font-size:clamp(13px,1.25vw,17px);line-height:1.5;letter-spacing:-.035em;font-weight:700}
+.project-role-list li{display:inline-block;white-space:nowrap;font-size:clamp(13px,1.25vw,17px);line-height:1.5;letter-spacing:-.035em;font-weight:700}
 .project-role-list li:not(:last-child):after{content:' · ';font-size:1.3em;font-weight:700;opacity:.9;vertical-align:-.02em}
 .project-scroll-page .project-intro-aside>p{margin-top:10px}
 .project-scroll-page .project-masthead{margin:0}
@@ -61,24 +62,46 @@
 .app-shell.shell-project-route[data-project-theme="the-sleds"]>.view-container{width:100%;margin:0}
 @media(min-width:1001px){.app-shell.shell-project-route[data-project-theme="the-sleds"]>.view-container{width:calc(100% + var(--site-inset)*2);margin-inline:calc(-1*var(--site-inset))}}
 .sleds-page>.project-snap-panel:not(.sleds-overview){padding-inline:var(--site-inset,6%)}
-.sleds-overview{width:100vw;margin-left:calc(50% - 50vw);padding:0!important;overflow:hidden}
-.sleds-hero{position:relative;width:100%;height:100%;min-height:calc(100dvh - var(--header-height) - var(--player-height) - env(safe-area-inset-top,0px));margin:0;overflow:hidden;color:#fff}
+.sleds-overview{width:100vw;height:calc(100dvh - var(--header-height) - var(--player-height) - env(safe-area-inset-top,0px));min-height:0;margin-left:calc(50% - 50vw);padding:0!important;overflow:hidden;flex:none}
+.sleds-hero{position:relative;width:100%;height:100%;min-height:0;margin:0;overflow:hidden;color:#fff}
 .sleds-hero>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .sleds-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#102a3a5c 0%,transparent 28%,#102a3a08 48%,#102a3aee 100%);pointer-events:none}
-.sleds-hero .sleds-section-links{position:absolute;z-index:2;top:clamp(96px,15vh,144px);right:var(--site-inset,6%);margin:0;justify-content:flex-end;color:#fff}
-.sleds-hero-roles{position:absolute;z-index:2;top:clamp(18px,3vh,30px);left:var(--site-inset,6%);right:var(--site-inset,6%);color:#fff}
+.sleds-face-annotation{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.sleds-face-annotation .face-circle-brush{fill:var(--accent);opacity:0;visibility:hidden}
+.sleds-face-annotation.is-ready .face-circle-brush{animation:sleds-face-brush-visible 1ms steps(1,end) 720ms forwards}
+.sleds-face-annotation .sleds-face-reveal{fill:none;stroke:#fff;stroke-width:48;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.sleds-face-annotation.is-ready .sleds-face-reveal{animation:sleds-face-circle 1800ms cubic-bezier(.28,.72,.24,1) 700ms forwards}
+@keyframes sleds-face-brush-visible{to{opacity:1;visibility:visible}}
+@keyframes sleds-face-circle{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sleds-caption-index-row{display:flex;align-items:center;gap:18px;min-width:0}
+.sleds-hero .sleds-caption-index .design-sections{--main-nav-size:clamp(12px,1.1vw,15px);--main-nav-offset:0px;--painted-chapter-accent:var(--accent);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;width:min(100%,360px);height:40px;min-width:0;margin:0;overflow:hidden;border-bottom:1px solid #ffffff70;color:#fff;flex:none}
+.sleds-hero .sleds-caption-index .design-sections button{display:grid;place-items:center;position:relative;min-width:0;min-height:36px;padding:0 4px 4px;border:0;background:transparent;color:inherit;font:400 var(--main-nav-size)/1.25 var(--standard-font);letter-spacing:var(--standard-tracking);text-align:center;white-space:nowrap}
+.sleds-hero .sleds-caption-index .design-sections button:hover{color:var(--accent)}
+.sleds-hero .sleds-caption-index .design-sections button>.chapter-nav-reserve{display:block;visibility:hidden;font:700 var(--main-nav-size)/1.25 var(--standard-font);letter-spacing:var(--standard-tracking);white-space:nowrap;margin:0;opacity:1}
+.sleds-caption-index .design-sections .project-nav-label{height:auto;transform:translate(-50%,calc(-50% - 2px));color:inherit}
+.sleds-caption-index .design-sections .project-letter{font-weight:400}
+.sleds-caption-index .design-sections .project-letter.is-bold{font-weight:700}
+.sleds-caption-index .chapter-nav-indicator{background:var(--accent)}
+.sleds-more-link{flex:none;color:#fff;font-size:clamp(11px,1vw,14px);text-decoration:underline;text-decoration-color:#ffffffa6;text-underline-offset:5px;white-space:nowrap}
+.sleds-hero-roles{position:absolute;z-index:2;top:clamp(10px,1.6vh,16px);left:var(--site-inset,6%);right:var(--site-inset,6%);color:#fff}
 .sleds-hero-roles .project-role-list{width:100%;margin:0}
-.sleds-hero-roles .project-role-list>.eyebrow{color:#fff;text-shadow:0 1px 8px #102a3a}
-.sleds-hero-roles .project-role-list li{text-shadow:0 1px 8px #102a3a}
-.sleds-hero figcaption.sleds-hero-copy{position:absolute;z-index:2;left:var(--site-inset,6%);right:var(--site-inset,6%);bottom:clamp(22px,4vh,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 28px;padding:0;color:#fff}
-.sleds-hero-copy>.eyebrow{grid-column:1/-1;color:#fff;font-size:clamp(13px,1.35vw,18px);letter-spacing:var(--standard-tracking);font-kerning:normal;text-transform:uppercase}
-.sleds-hero-copy .sleds-project-wordmark{grid-column:1;grid-row:2;width:min(530px,100%);height:auto;min-height:0;margin:0;padding:0;background:transparent;color:#fff}
+.sleds-page .project-role-list li:not(:last-child):after{content:'  •  ';font-size:1em;vertical-align:baseline}
+.sleds-hero-roles .project-role-list>.eyebrow{color:var(--accent);text-shadow:0 1px 8px #102a3a;text-transform:uppercase}
+.sleds-hero-roles .project-role-list li{font-size:clamp(12px,1.1vw,14px);text-shadow:0 1px 8px #102a3a}
+.sleds-hero figcaption.sleds-hero-copy{position:absolute;z-index:2;left:var(--site-inset,6%);right:var(--site-inset,6%);bottom:clamp(22px,4vh,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px 28px;padding:0;color:#fff}
+.sleds-hero-heading{grid-column:2;grid-row:1;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;width:min(530px,100%);text-align:right}
+.sleds-hero-heading>.eyebrow{position:relative;top:-7px;color:var(--accent);font-size:clamp(13px,1.35vw,18px);letter-spacing:var(--standard-tracking);font-kerning:normal;text-transform:uppercase}
+.sleds-hero-copy .sleds-project-wordmark{grid-column:1;grid-row:1;width:min(530px,100%);height:auto;min-height:0;margin:0;padding:0;background:transparent;color:#fff;text-align:left}
 .sleds-hero-copy .sleds-project-wordmark .sleds-wordmark{display:block;width:100%;height:auto;color:inherit}
 .sleds-hero-copy .project-role-list{grid-column:1/-1;margin:4px 0 0;color:#fff}
 .sleds-hero-copy .project-role-list>.eyebrow{color:#fff}
-.sleds-hero-caption{grid-column:2;grid-row:2;align-self:end;display:flex;flex-direction:column;gap:5px;text-align:right;font-size:clamp(11px,1vw,14px);line-height:1.5;color:#fff}
-.sleds-hero-caption>span:last-child{opacity:.82}
-.sleds-hero .sleds-section-links a{border-color:#ffffffa6}
+.sleds-hero-caption{grid-column:1;grid-row:1;align-self:end;display:flex;flex-direction:column;gap:5px;text-align:left;font-size:clamp(11px,1vw,14px);line-height:1.5;color:#fff}
+.sleds-caption-details{display:flex;flex-direction:column;gap:5px}
+.sleds-caption-details>span:first-child{position:relative;top:7px}
+.sleds-hero-caption .sleds-at-sign{font-family:var(--display);font-size:1.5em;font-weight:800;font-variation-settings:'WONK' 1,'SOFT' 100,'opsz' 144;color:var(--accent);vertical-align:-.06em}
+.sleds-hero-caption :is(.sleds-date,.sleds-left-label){color:var(--accent)}
+.sleds-hero-caption>span:last-child{color:var(--accent);opacity:1}
+@media(min-width:801px){.sleds-hero>img{object-position:center 8%}}
 @media(max-width:700px){
  .project-scroll-page>.project-snap-panel{padding:22px 6%}
  .project-role-list li{font-size:14px}
@@ -95,7 +118,8 @@
  .foul-balls-logline>p:first-of-type{font-size:clamp(17px,2vw,22px)}
  .sleds-hero>img{object-position:center top}
  .sleds-hero figcaption.sleds-hero-copy{grid-template-columns:1fr;gap:8px}
- .sleds-hero-copy .sleds-project-wordmark{grid-row:auto;width:min(420px,80%)}
+ .sleds-hero-heading{grid-column:1;grid-row:auto;width:min(420px,80%)}
+ .sleds-hero-copy .sleds-project-wordmark{grid-column:1;grid-row:auto;justify-self:end;width:100%;text-align:right}
  .sleds-hero-caption{grid-column:1;grid-row:auto;text-align:left;margin-top:4px}
 }
 @media(max-width:600px){
@@ -106,14 +130,35 @@
  .foul-balls-logline>.eyebrow{margin-bottom:10px}
  .foul-balls-logline>p:first-of-type{font-size:18px}
  .foul-balls-logline>.muted{margin-top:14px}
- .sleds-hero .sleds-section-links{top:96px;left:5%;right:5%;gap:8px 16px;font-size:12px}
- .sleds-hero-roles{top:14px;left:5%;right:5%}
+ .sleds-caption-index-row{gap:12px;flex-wrap:wrap}
+ .sleds-hero .sleds-caption-index .design-sections{--main-nav-size:12px;width:min(100%,360px)}
+ .sleds-more-link{font-size:11px}
+ .sleds-hero-roles{top:9px;left:5%;right:5%}
  .sleds-hero figcaption.sleds-hero-copy{left:5%;right:5%;bottom:18px}
- .sleds-hero-copy .sleds-project-wordmark{width:min(340px,90%)}
+ .sleds-hero-copy .sleds-project-wordmark{grid-column:1;grid-row:auto;justify-self:end;width:min(340px,90%)}
  .sleds-hero-copy .project-role-list li{font-size:12px}
 }
+@media(prefers-reduced-motion:reduce){.sleds-face-annotation.is-ready .face-circle-brush{animation:none;opacity:1;visibility:visible}.sleds-face-annotation.is-ready .sleds-face-reveal{animation:none;stroke-dashoffset:0}}
 @media(max-width:800px){.app-shell.shell-project-route:not([data-project-theme="design"])>.view-container{scroll-snap-type:y proximity}}
-.app-shell.shell-project-route[data-project-theme="illustration"]>.view-container{height:auto;min-height:0;overflow:visible;scroll-snap-type:none;scroll-behavior:auto}
+.app-shell.shell-project-route>.view-container{overflow-anchor:none}
+
+/* Afroman and Illustration keep their page-content gutters inside a full-width
+   scroll viewport, matching the right-edge scrollbar placement of other pages. */
+@media(max-width:1000px){
+ .app-shell.shell-project-route:is([data-project-theme="afroman"],[data-project-theme="illustration"])>.view-container{width:100%;margin:0}
+ .app-shell.shell-project-route:is([data-project-theme="afroman"],[data-project-theme="illustration"]){--site-inset:6%}
+ .app-shell.shell-project-route[data-project-theme="afroman"] .afroman-page{padding-inline:0}
+ .app-shell.shell-project-route[data-project-theme="afroman"] .afroman-page>.project-snap-panel{padding-inline:var(--site-inset)}
+ .app-shell.shell-project-route[data-project-theme="illustration"] .illustration-page{padding-inline:var(--site-inset)}
+ .app-shell.shell-project-route[data-project-theme="afroman"] .afroman-game-page{width:100%;max-width:none;margin:0;padding-inline:var(--site-inset)}
+}
+@media(min-width:1001px){
+ .app-shell.shell-project-route:is([data-project-theme="afroman"],[data-project-theme="illustration"])>.view-container{width:calc(100% + var(--site-inset)*2);margin-inline:calc(-1*var(--site-inset))}
+ .app-shell.shell-project-route[data-project-theme="afroman"] .afroman-page{padding-inline:0}
+ .app-shell.shell-project-route[data-project-theme="afroman"] .afroman-page>.project-snap-panel{padding-inline:var(--site-inset)}
+ .app-shell.shell-project-route[data-project-theme="illustration"] .illustration-page{padding-inline:var(--site-inset)}
+ .app-shell.shell-project-route[data-project-theme="afroman"] .afroman-game-page{width:100%;max-width:none;margin:0;padding-inline:var(--site-inset)}
+}
 @media(max-width:520px){
  .project-scroll-page>.project-snap-panel{padding:18px 5%}
  .project-scroll-page .foul-balls-artworks{overflow:visible}

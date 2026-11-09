@@ -10,7 +10,7 @@ const fullLabels=['About','Contact','Featured Work',...projects.map(project=>pro
 const compactLabels=fullLabels.map(label=>label==='Graphic Design'?'Design':label);
 export function MainNavigation({active,reduced,activeProject}:{active:'about'|'contact'|'work';reduced:boolean;activeProject?:number}){
  const labels=useCompactProjectLabels()?compactLabels:fullLabels;
- const index=activeProject!==undefined?3+activeProject:active==='about'?0:active==='contact'?1:2;
+ const index=active==='about'?0:active==='contact'?1:activeProject!==undefined?3+activeProject:2;
  const letters=useNavigationLetters(labels,index,reduced);
  const nav=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{
@@ -55,7 +55,7 @@ export function MainNavigation({active,reduced,activeProject}:{active:'about'|'c
   return()=>observer.disconnect();
  },[index,activeProject,labels]);
  const content=(i:number)=><><span class="main-nav-reserve" aria-hidden="true">{labels[i]}</span><NavigationLabel label={labels[i]} letters={letters[i]}/></>;
- const isSiteActive=(i:number)=>activeProject===undefined&&index===i;
+ const isSiteActive=(i:number)=>index===i;
  const siteLinks=<>
    <div class="personal-nav">
     <button class="main-nav-link" onClick={()=>openPanel('about')} aria-label="About" aria-current={isSiteActive(0)?'page':undefined}>{content(0)}</button>
@@ -66,6 +66,6 @@ export function MainNavigation({active,reduced,activeProject}:{active:'about'|'c
  return <nav ref={nav} class="main-nav" data-project-index={activeProject!==undefined?'true':undefined} aria-label="Main navigation" style={{'--nav-handoff-duration':`${NAV_HANDOFF_MS}ms`}}>
   <span class="main-nav-rule-clip" aria-hidden="true"><span class="main-nav-indicator"/></span>
   {activeProject===undefined?siteLinks:<div class="main-nav-primary">{siteLinks}</div>}
-  {activeProject!==undefined&&<div class="project-topbar-links" aria-label="Projects">{projects.map((project,i)=><a class="main-nav-link project-topbar-link" href={`#/work/${project.id}`} aria-label={project.indexTitle} aria-current={activeProject===i?'page':undefined} key={project.id}>{content(i+3)}</a>)}</div>}
+  {activeProject!==undefined&&<div class="project-topbar-links" aria-label="Projects">{projects.map((project,i)=><a class="main-nav-link project-topbar-link" href={`#/work/${project.id}`} aria-label={project.indexTitle} aria-current={active==='work'&&activeProject===i?'page':undefined} key={project.id}>{content(i+3)}</a>)}</div>}
  </nav>;
 }

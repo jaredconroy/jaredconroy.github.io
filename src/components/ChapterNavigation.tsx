@@ -2,7 +2,7 @@ import {useLayoutEffect,useRef} from 'preact/hooks';
 import {NavigationLabel} from './NavigationLabel';
 import {NAV_HANDOFF_MS,useNavigationLetters} from './useNavigationLetters';
 
-export function ChapterNavigation({labels,active,reduced,onSelect}:{labels:readonly string[];active:number;reduced:boolean;onSelect:(index:number)=>void}){
+export function ChapterNavigation({labels,active,reduced,onSelect,ariaLabel='Graphic Design Chapters'}:{labels:readonly string[];active:number;reduced:boolean;onSelect:(index:number)=>void;ariaLabel?:string}){
  const nav=useRef<HTMLElement>(null);
  const letters=useNavigationLetters(labels,active,reduced);
  useLayoutEffect(()=>{
@@ -24,7 +24,7 @@ export function ChapterNavigation({labels,active,reduced,onSelect}:{labels:reado
   observer.observe(element);buttons.forEach(button=>observer.observe(button));
   return()=>observer.disconnect();
  },[active,reduced]);
- return <nav ref={nav} class="design-sections" aria-label="Graphic Design Chapters" style={{'--nav-handoff-duration':`${NAV_HANDOFF_MS}ms`}} onKeyDown={event=>{
+ return <nav ref={nav} class="design-sections" aria-label={ariaLabel} style={{'--nav-handoff-duration':`${NAV_HANDOFF_MS}ms`}} onKeyDown={event=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
   const buttons=[...event.currentTarget.querySelectorAll('button')];
   const current=buttons.indexOf(event.target as HTMLButtonElement);

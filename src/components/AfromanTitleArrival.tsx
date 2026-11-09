@@ -3,7 +3,7 @@ import walk from '../content/afroman-walk.json';
 import {textLineMetrics} from './textMetrics';
 import {afromanWalkTiming} from '../features/landing/afromanWalkTiming';
 
-const PREVIEW_SPEED=1.6;
+const PREVIEW_SPEED=2.0;
 
 /** The game's own frames and cadence, with movement scaled to the displayed sprite. */
 export function AfromanTitleArrival({ready,reduced,onBusyChange}:{ready:boolean;reduced:boolean;onBusyChange:(busy:boolean)=>void}){
@@ -11,7 +11,7 @@ export function AfromanTitleArrival({ready,reduced,onBusyChange}:{ready:boolean;
  useLayoutEffect(()=>{
   const element=root.current!,title=element.closest('h2');
   if(!title)return;
-  const align=()=>{const style=getComputedStyle(title),metrics=textLineMetrics(element,'Afroman');title.style.setProperty('--afroman-underline-top',`${metrics.baseline+(parseFloat(style.textUnderlineOffset)||0)}px`);};
+  const align=()=>{const style=getComputedStyle(title),metrics=textLineMetrics(element,'AFROMAN');title.style.setProperty('--afroman-underline-top',`${metrics.baseline+(parseFloat(style.textUnderlineOffset)||0)+3}px`);};
   align();const observer=new ResizeObserver(align);observer.observe(element);
   void document.fonts.ready.then(align);
   return()=>observer.disconnect();
@@ -35,13 +35,13 @@ export function AfromanTitleArrival({ready,reduced,onBusyChange}:{ready:boolean;
    const panelHeight=panel.clientHeight;
    let top=0,node:HTMLElement|null=element;
    while(node&&node!==panel){top+=node.offsetTop;node=node.offsetParent as HTMLElement|null;}
-   const padding=12,height=Math.min(60,panelHeight-12)*.81,scale=height/walk.frames[0].height;
+   const padding=12,height=Math.min(60,panelHeight-12)*.81*.95*.9*1.05,scale=height/walk.frames[0].height;
    const spriteWidth=walk.frames[0].width*scale;
    const parkingGap=spriteWidth*.2+6;
    lane.style.left=`-${padding}px`;
    lane.style.top=`${-top}px`;lane.style.height=`${panelHeight}px`;
    actor.style.width=`${spriteWidth}px`;actor.style.height=`${height}px`;
-   actor.style.top=`${(panelHeight-height)/2+1}px`;
+   actor.style.top=`${(panelHeight-height)/2+1.5}px`;
    actor.style.backgroundSize=`${walk.sheetWidth*scale}px ${walk.sheetHeight*scale}px`;
    actor.style.visibility='visible';
    const sourceCycleMs=walk.frames.reduce((sum,frame)=>sum+frame.ms,0);
@@ -85,8 +85,8 @@ export function AfromanTitleArrival({ready,reduced,onBusyChange}:{ready:boolean;
   window.addEventListener('resize',settle,{passive:true});
   return()=>{cancelled=true;cancelAnimationFrame(parkFrame);settle();window.removeEventListener('resize',settle);};
  },[ready,reduced,onBusyChange]);
- return <><span class="sr-only">Afroman</span><span ref={root} class={`afroman-title-arrival${reduced?' is-reduced':''}`} aria-hidden="true">
-  <span class="afroman-title-ink">Afroman</span>
+ return <><span class="sr-only">AFROMAN</span><span ref={root} class={`afroman-title-arrival${reduced?' is-reduced':''}`} aria-hidden="true">
+  <span class="afroman-title-ink">AFROMAN</span>
   {!reduced&&<span class="afroman-walk-lane"><span class="afroman-title-walker"/></span>}
  </span></>;
 }

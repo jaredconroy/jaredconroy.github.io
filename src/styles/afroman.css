@@ -1,4 +1,6 @@
+@font-face{font-family:'8BIT WONDER';src:url('/media/fonts/8-BIT%20WONDER.TTF') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 .afroman-page,.afroman-game-page{max-width:1240px;margin:auto;padding:24px 4.2% 72px}
+.afroman-page{width:100%;max-width:none;margin:0}
 .afroman-page .back-link,.afroman-game-page .back-link{width:fit-content;margin-bottom:36px;color:var(--accent-text)}
 .afroman-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:32px}
 .afroman-heading h1,.afroman-game-heading h1{font-size:clamp(56px,7.5vw,104px);line-height:1;margin:12px 0 18px}
@@ -27,6 +29,7 @@
 .afroman-game-page{max-width:1400px}
 .afroman-game-heading{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .afroman-game-heading h1{font-size:clamp(38px,4vw,58px);margin:8px 0 12px}
+.afroman-heading h1,.afroman-game-heading h1{font-family:'8BIT WONDER',monospace;font-weight:400;letter-spacing:0;line-height:1.35}
 .afroman-text-button{border-bottom:1px solid var(--accent);padding:8px 0;font-size:12px;color:var(--accent-text)}
 .afroman-game-actions{display:flex;gap:24px;flex-wrap:wrap;justify-content:end}
 .afroman-game-intro{font-size:13px;line-height:1.6;margin:8px 0 24px}
@@ -117,6 +120,9 @@
 
 /* Preview-only walk-in uses the original sprite sheet, never the game runtime. */
 .afroman-title-arrival{display:inline-block;position:relative}
+.app-shell[data-project-theme="afroman"] .afroman-feature-title{font-family:'8BIT WONDER',monospace;font-weight:400;line-height:1.35;letter-spacing:0}
+.feature .feature-details .feature-title:has(.afroman-feature-title){display:flex;height:100%;align-items:center}
+.app-shell[data-project-theme="afroman"] .feature .feature-details .afroman-feature-title{margin:0;font-size:clamp(18px,4.8cqw,40px);line-height:1.2}
 .afroman-title-ink{display:block;clip-path:inset(0 100% 0 0)}
 .afroman-title-arrival.is-reduced .afroman-title-ink{clip-path:none}
 .afroman-walk-lane{position:absolute;overflow:hidden;pointer-events:none}
@@ -128,3 +134,4 @@
 .feature-details:is(:hover,:focus-visible) .afroman-feature-title:after,
 .feature:has(.folder-cover>.feature-visual .media-link:is(:hover,:focus-visible)) .afroman-feature-title:after{opacity:1}
 @media(prefers-reduced-motion:reduce){.afroman-feature-title:after{transition:none}}
+@media(max-width:540px){.app-shell[data-project-theme="afroman"] .feature .feature-details .afroman-feature-title{font-size:clamp(18px,4.8cqw,26px)}}

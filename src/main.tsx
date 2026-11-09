@@ -1,6 +1,13 @@
 import {render} from 'preact';
 import './styles/global.css';
 import {App} from './app/App';
+
+// Project pages own their scroll position inside .view-container. Letting the
+// browser restore the document's previous scroll offset can briefly place the
+// whole app below its intended start before that inner scroller is initialized.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
 render(<App/>,document.getElementById('app')!);
 
 import "./styles/refinements.css";

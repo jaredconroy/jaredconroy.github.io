@@ -6,7 +6,7 @@ export function AfromanProject(){
  return <main id="main" class="afroman-page project-scroll-page">
   <section class="project-snap-panel afroman-overview">
   <header class="afroman-heading">
-   <div><span class="eyebrow">An independent browser game · 2014 / 2026</span><h1>Afroman</h1></div>
+   <div><span class="eyebrow">An independent browser game · 2014 / 2026</span><h1>AFROMAN</h1></div>
    <a class="afroman-play" href="#/play/afroman">PLAY AFROMAN <span aria-hidden="true">↗</span></a>
    <div class="project-role-wide"><ProjectRoles project={projects.find(item=>item.id==='afroman')!}/></div>
   </header>

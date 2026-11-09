@@ -37,7 +37,7 @@ function Shell(){
  useEffect(()=>{const container=root.current;if(!container||reduced||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;let frame=0;const move=(e:PointerEvent)=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(spot.current)spot.current.style.transform=`translate3d(${e.clientX-125}px,${e.clientY-125}px,0)`;});};window.addEventListener('pointermove',move,{passive:true});return()=>{cancelAnimationFrame(frame);window.removeEventListener('pointermove',move);};},[reduced]);
  const path=visibleRoute.kind;
  const viewKey=path+(visibleRoute.kind==='project'?visibleRoute.id:'');
- const smartHeader=!isOverlay&&(path==='project'||path==='game');
+ const smartHeader=path==='project'||path==='game';
  const previousHeaderPath=useRef(path);
  useLayoutEffect(()=>{
   const header=headerElement.current;
@@ -66,6 +66,18 @@ function Shell(){
   return()=>window.removeEventListener('scroll',onScroll);
  },[smartHeader,viewKey]);
  const previousPath=useRef(viewKey);
+ useLayoutEffect(()=>{
+  // Project routes scroll inside .view-container, not the document. Reset both
+  // containers before paint so a browser-restored document offset cannot show
+  // the page a few pixels down and then jump back to its true top.
+  if(isOverlay)return;
+  window.scrollTo(0,0);
+  const viewport=root.current?.querySelector<HTMLElement>('.view-container');
+  // Project viewports have scroll-behavior:smooth for user navigation. A plain
+  // scrollTop assignment follows that CSS and animates the reset, which looks
+  // exactly like a late restoration jump on reload. Force this reset to be instant.
+  if(viewport)viewport.scrollTo({top:0,left:0,behavior:'instant'});
+ },[viewKey,isOverlay]);
  useEffect(()=>{if(viewKey!==previousPath.current&&!isOverlay){window.scrollTo(0,0);requestAnimationFrame(()=>{const main=document.getElementById('main');main?.setAttribute('tabindex','-1');main?.focus({preventScroll:true});});}previousPath.current=viewKey;},[viewKey,isOverlay]);
  useEffect(()=>{document.querySelector('main')?.setAttribute('tabindex','-1');document.title=route.kind==='overlay'?`${route.panel==='about'?'About':'Contact'} — Jared`:route.kind==='project'?`${projects.find(p=>p.id===route.id)?.title||'Project'} — Jared`:route.kind==='game'?'Play Afroman — Jared':'Jared — Multidisciplinary Creative';},[route]);
  const themeProject=visibleRoute.kind==='project'?projects.find(p=>p.id===visibleRoute.id):visibleRoute.kind==='game'?projects.find(p=>p.id==='afroman'):projects.find(p=>p.id===landingTheme);
@@ -105,9 +117,9 @@ function Shell(){
   document.documentElement.style.setProperty('--page-surface',pageSurface);
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content',browserSurface);
  },[browserSurface,pageSurface]);
- const pageIndex=visibleRoute.kind==='project'?projects.findIndex(p=>p.id===visibleRoute.id):-1;
+ const pageIndex=visibleRoute.kind==='project'?projects.findIndex(p=>p.id===visibleRoute.id):visibleRoute.kind==='game'?projects.findIndex(p=>p.id==='afroman'):-1;
  const revealHeader=()=>{headerCollapse.current=0;headerElement.current?.style.setProperty('--header-collapse','0px');};
- return <div class={`app-shell ${path==='home'?'shell-home':''} ${smartHeader?'shell-project-route':''} ${returnHeaderVisible?'header-returning':''} ${returnHeaderLeaving?'header-returning-out':''} ${!introDone&&path==='home'?'intro-running':''}`} data-project-theme={themeProject?.id} ref={root} style={{'--illustration-maroon':ILLUSTRATION_MAROON,'--surface':theme.background,'--chapter-surface':chapterSurface,'--ink':theme.text,'--accent':theme.accent,'--accent-text':theme.accentText||theme.accent,'--player-surface':theme.playerBackground||theme.text,'--header-surface':activeHeaderPalette?.surface||theme.background,'--header-ink':activeHeaderPalette?.ink||theme.text,'--header-highlight':activeHeaderPalette?.highlight||theme.accent,'--tab-motion-duration':`${reduced?0:TAB_STROKE_MS}ms`}}>
+ return <div class={`app-shell ${path==='home'?'shell-home':''} ${smartHeader?'shell-project-route':''} ${path==='game'?'shell-game-route':''} ${returnHeaderVisible?'header-returning':''} ${returnHeaderLeaving?'header-returning-out':''} ${!introDone&&path==='home'?'intro-running':''}`} data-project-theme={themeProject?.id} ref={root} style={{'--illustration-maroon':ILLUSTRATION_MAROON,'--surface':theme.background,'--chapter-surface':chapterSurface,'--ink':theme.text,'--accent':theme.accent,'--accent-text':theme.accentText||theme.accent,'--player-surface':theme.playerBackground||theme.text,'--header-surface':activeHeaderPalette?.surface||theme.background,'--header-ink':activeHeaderPalette?.ink||theme.text,'--header-highlight':activeHeaderPalette?.highlight||theme.accent,'--tab-motion-duration':`${reduced?0:TAB_STROKE_MS}ms`}}>
  <div class="cursor-reveal" ref={spot} aria-hidden="true"/>
  <a class="skip-link" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();}}>Skip to content</a>
  <header ref={headerElement} class={`header ${smartHeader?'project-route-header':''} ${returnHeaderVisible?'return-route-header':''} ${!introDone&&path==='home'?'intro-hidden':''}`} inert={!introDone&&path==='home'} onFocusCapture={revealHeader} onAnimationEnd={event=>{if(event.animationName==='header-band-down')delete headerElement.current?.dataset.homeEntry;if(event.animationName==='header-band-up'){setReturnHeaderPalette(null);setReturnHeaderLeaving(false);}}}>
