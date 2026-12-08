@@ -70,10 +70,16 @@ export function Landing({overlayOpen,reduced,onIntroDone,visible,onThemeChange,n
      const offset=pBottom-inkTop;
      if(Math.abs(oldOffset-offset)>.02)roles.style.setProperty('--compact-role-offset',`${offset}px`);
      if(import.meta.env.DEV){roles.dataset.compactPBottom=String(pBottom);roles.dataset.compactAmpTop=String(inkTop+offset);}
+     if(!(innerWidth>=680&&innerWidth<=1000&&toggle)){
+      roles.style.removeProperty('--compact-hats-expanded-top');roles.style.removeProperty('--compact-hats-shift');
+      roles.style.removeProperty('--compact-role-expanded-footer');
+     }
     }else roles.style.removeProperty('--compact-role-offset');
     return;
    }
    roles.style.removeProperty('--compact-role-offset');
+   roles.style.removeProperty('--compact-hats-rest-top');roles.style.removeProperty('--compact-hats-expanded-top');roles.style.removeProperty('--compact-hats-shift');roles.style.removeProperty('--compact-role-expanded-footer');
+   const compactToggle=roles.querySelector<HTMLElement>('.roles-toggle');compactToggle?.style.removeProperty('top');compactToggle?.style.removeProperty('bottom');
    if(!svg.getBoundingClientRect().width)return;
    const tagline=heading.querySelector<HTMLElement>('.identity-tagline')!;
    const taglineType=textLineMetrics(tagline.querySelector<HTMLElement>('strong')!);
@@ -126,6 +132,7 @@ export function Landing({overlayOpen,reduced,onIntroDone,visible,onThemeChange,n
   const observer=new ResizeObserver(position);observer.observe(heading);observer.observe(svg);
   const amp=roles.querySelector('.ampersand');if(amp)observer.observe(amp);
   roles.querySelectorAll('.role-label').forEach(label=>observer.observe(label));
+  const compactToggle=roles.querySelector('.roles-toggle');if(compactToggle)observer.observe(compactToggle);
   const visual=identity.closest('.landing')?.querySelector('.feature-visual');
   if(visual)observer.observe(visual);
   const geometry=new MutationObserver(position);geometry.observe(heading,{attributes:true,attributeFilter:['style']});
@@ -291,10 +298,10 @@ export function Landing({overlayOpen,reduced,onIntroDone,visible,onThemeChange,n
   <div inert={intro} data-autoplay-interaction="" data-bat-audio={p.id==='foul-balls'?batAudio:undefined} class={`role-system ${roleOpen?'expanded':''} ${ampEntering?'amp-entering':''} ${flipped?'roles-flipped':''}`} onMouseEnter={()=>{if(matchMedia('(hover:hover)').matches)setHoverRoles(true);}} onMouseLeave={()=>setHoverRoles(false)} onKeyDown={e=>{if(e.key==='Escape'){setExpanded(false);setHoverRoles(false);e.stopPropagation();}}}>
    <span class="ampersand" aria-hidden="true">{p.id==='the-sleds'?<SledsAmpersand/>:<span class="ampersand-glyph">&</span>}<NeonAmpersand active={neonActive}/></span>
    <div class={`role-pair transition-${stage}`} aria-live="polite"><span class="sr-only">{p.roles[0]} and {p.roles[1]}</span><RoleDescriptor label={p.roles[0]} position="one"/><RoleDescriptor label={p.roles[1]} position="two"/></div>
-   <button class="roles-toggle" aria-expanded={roleOpen} aria-controls="more-roles" onClick={()=>{if(roleOpen){setExpanded(false);setHoverRoles(false);}else setExpanded(true);}}><span class="hats-label">{roleOpen?'− a few more hats':'+ a few more hats'}</span><span class="sr-only"> for {p.title}</span></button>
+   <button class="roles-toggle" aria-expanded={roleOpen} aria-controls="more-roles" onClick={event=>{if(matchMedia('(hover:hover)').matches&&event.detail>0)return;setExpanded(value=>!value);setHoverRoles(false);}}><span class="hats-label">{roleOpen?'− a few more hats':'+ a few more hats'}</span><span class="sr-only"> for {p.title}</span></button>
    <div class="more-roles" id="more-roles" aria-hidden={!roleOpen} inert={!roleOpen}>
     {extraRoles.map((role,i)=><span class={`extra-role extra-${['corner-one','corner-two','top','bottom','left','right'][i]}`} key={role} style={{'--reveal-order':i}}>{role.split(' ').map(word=><span>{word}</span>)}</span>)}
-    <CompactRoleChain pair={p.roles} extra={extraRoles}/>
+    <CompactRoleChain pair={p.roles} extra={extraRoles} expanded={roleOpen}/>
    </div>
   </div>
 

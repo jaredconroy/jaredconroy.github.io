@@ -2,7 +2,7 @@ import {useLayoutEffect,useRef} from 'preact/hooks';
 import {compactRoleChain,justifyChainRows,chainFontSize,chainExitMs,CHAIN_SHRINK_MS,CHAIN_SLIDE_MS,CHAIN_STEP_MS,CHAIN_EXIT_STEP_MS,CHAIN_POP_MS} from './roleChainLayout';
 
 /** Measures a wrapping sentence, while the original pair and ampersand animate in place. */
-export function CompactRoleChain({pair,extra}:{pair:readonly [string,string];extra:readonly string[]}){
+export function CompactRoleChain({pair,extra,expanded}:{pair:readonly [string,string];extra:readonly string[];expanded:boolean}){
  const root=useRef<HTMLDivElement>(null),natural=useRef<HTMLDivElement>(null),layout=useRef<HTMLDivElement>(null);
  const chain=compactRoleChain(pair,extra),extraKey=extra.join('\0');
  useLayoutEffect(()=>{
@@ -51,6 +51,22 @@ export function CompactRoleChain({pair,extra}:{pair:readonly [string,string];ext
     set(target,'--chain-x',`${position.x}px`);
     set(target,'--chain-y',`${center+position.row*stride-slot.getBoundingClientRect().height/2}px`);
    }
+   const rolePair=system.querySelector<HTMLElement>('.role-pair');
+   const toggle=system.querySelector<HTMLElement>('.roles-toggle');
+   if(rolePair&&toggle){
+    const expandedBottom=center+(packed.rows.length-1)*stride+rowHeight/2;
+    const hatsTop=expandedBottom+8;
+    const restTop=rolePair.offsetHeight*.68;
+    const baseFooter=parseFloat(getComputedStyle(system).getPropertyValue('--compact-role-footer'))||12;
+    const clearBottom=hatsTop+toggle.offsetHeight+8-rolePair.offsetHeight;
+    const keepTabGap=baseFooter+Math.max(0,hatsTop-restTop);
+    // Precompute the offset before the visitor can hover. The state class is
+    // the only thing that applies/removes it, so the link follows expansion
+    // immediately and returns to its exact resting baseline on unhover.
+    set(system,'--compact-hats-rest-top',`${restTop}px`);
+    set(system,'--compact-hats-shift',`${Math.max(0,hatsTop-restTop)}px`);
+    set(system,'--compact-role-expanded-footer',`${Math.max(12,clearBottom,keepTabGap)}px`);
+   }
    if(import.meta.env.DEV){system.dataset.chainRows=String(packed.rows.length);system.dataset.chainFont=String(size);system.dataset.chainAmpRatio=String(ampRatio);}
   };
   arrange();
@@ -58,7 +74,7 @@ export function CompactRoleChain({pair,extra}:{pair:readonly [string,string];ext
   system.querySelectorAll('.role-pair>.role .role-label').forEach(label=>observer.observe(label));
   void document.fonts.ready.then(arrange);window.addEventListener('resize',arrange);
   return()=>{mounted=false;observer.disconnect();window.removeEventListener('resize',arrange);};
- },[pair[0],pair[1],extraKey]);
+ },[pair[0],pair[1],extraKey,expanded]);
  const groups=()=>chain.groups.map((group,index)=><span class={`chain-group ${index===chain.groups.length-1?'chain-bookend':''}`} key={group[0].id}>{group.map(token=><span class={`chain-${token.kind}`} data-chain-slot={token.id} key={token.id}>{token.text}</span>)}</span>);
  return <div ref={root} class="compact-role-chain" style={{'--chain-enter-start':`${CHAIN_SHRINK_MS+CHAIN_SLIDE_MS}ms`,'--chain-step':`${CHAIN_STEP_MS}ms`,'--chain-exit-step':`${CHAIN_EXIT_STEP_MS}ms`,'--chain-exit-time':`${chainExitMs(chain.additions.length)}ms`,'--chain-pop':`${CHAIN_POP_MS}ms`}}>
   <div class="chain-measures" aria-hidden="true">

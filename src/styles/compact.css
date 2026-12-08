@@ -76,3 +76,13 @@
 @media(prefers-reduced-motion:reduce){
  .compact-role-chain,.chain-token,.app-shell .landing .role-system .ampersand,.landing .role-system .role-two,.landing .role-system .role-label{transition:none!important}
 }
+
+/* Medium-wide screens have room for the horizontal role line, but not the
+   large empty footer the desktop corner layout reserves below it. */
+@media(min-width:680px) and (max-width:1000px){
+ .landing .role-system{height:calc(var(--compact-role-height) + var(--compact-role-footer,12px))}
+ .landing .role-system.expanded{height:calc(var(--compact-role-height) + var(--compact-role-expanded-footer,var(--compact-role-footer,12px)))}
+ .landing .role-system .roles-toggle{top:var(--compact-hats-rest-top,calc(var(--compact-role-height)*.68));bottom:auto;transition:top 350ms var(--ease)}
+ .landing .role-system.expanded .roles-toggle{top:calc(var(--compact-hats-rest-top,0px) + var(--compact-hats-shift,0px))}
+ .shell-home .landing .feature{margin-top:-42px}
+}
